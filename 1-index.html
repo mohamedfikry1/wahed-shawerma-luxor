@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>واحد شاورما | فرع الأقصر</title>
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="img/logo.jpg">
+<style>
+:root{--ink:#1a1210;--muted:#7c6a60;--brand:#c0392b;--gold:#e8b44a;--green:#1fa35a;--soft:#fdf5ee;--line:#ecdfd3;--dark:#120d0b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Tahoma,'Noto Sans Arabic','Geeza Pro',Arial,sans-serif;background:#faf6f1;color:var(--ink);line-height:1.65;padding-top:112px;padding-bottom:30px}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{position:fixed;top:0;inset-inline:0;z-index:50;background:var(--dark);color:#fff}
+.top{display:flex;align-items:center;gap:10px;padding:9px 14px}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+.top b{font-size:17px}.top b i{color:var(--gold);font-style:normal}
+.top small{display:block;font-size:11px;color:#c3b0a4;line-height:1.3}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #2e211b}
+nav button{padding:11px 0 9px;font-size:14px;font-weight:700;color:#bfa99b;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-bottom-color:var(--gold)}
+.tab{display:none;animation:f .25s}.tab.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.pad{padding:0 14px}
+.hero{background:linear-gradient(165deg,#241611,#43281b 60%,#6b3a22);color:#fff;padding:22px 14px 26px}
+.hero h1{font-size:27px;line-height:1.35;margin-bottom:8px}.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#e6d6c9;font-size:15px;margin-bottom:16px}
+.cta{display:inline-block;background:var(--brand);color:#fff;border-radius:14px;padding:14px 26px;font-weight:700;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.cta.g{background:transparent;border:1px solid #6a5145;margin-inline-start:8px;box-shadow:none;text-decoration:none}
+.hphoto{margin-top:18px;border-radius:20px;overflow:hidden;height:240px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.hphoto img{width:100%;height:100%;object-fit:cover}
+.praise{display:grid;gap:10px;margin:18px 0}
+.praise div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.praise b{display:block;color:var(--brand);font-size:15.5px}
+h2.t{font-size:19px;margin:22px 0 10px;display:flex;gap:8px;align-items:center}
+h2.t::before{content:"";width:6px;height:20px;background:var(--brand);border-radius:3px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal img{width:100%;height:170px;object-fit:cover;border-radius:14px}
+.gal img.w{grid-column:span 2;height:200px}
+/* menu */
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+.sh{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:right}
+.sh .ph{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none;background:#f1e6dc}
+.sh .nm{flex:1;min-width:0}.sh .nm b{display:block;font-size:16.5px}.sh .nm small{color:var(--muted);font-size:12px}
+.arr{width:30px;height:30px;border-radius:50%;background:#f4ece6;display:flex;align-items:center;justify-content:center;transition:transform .25s;flex:none}
+.arr::after{content:"";width:8px;height:8px;border:solid #7a4a3b;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-3px}
+.sec.open .arr{transform:rotate(180deg)}
+.bd{display:none;border-top:1px solid var(--line);padding:6px 12px 12px}.sec.open .bd{display:block}
+.it{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.it:last-child{border:0}
+.ib{width:62px;height:62px;border-radius:12px;flex:none;background:linear-gradient(135deg,#3a2419,#6b3a22);color:var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;line-height:1.25;padding:5px;overflow:hidden}
+.ib img{width:100%;height:100%;object-fit:cover}
+.itx{flex:1;min-width:0}.itx b{display:block;font-size:15px;line-height:1.45}.itx small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+.pr{color:var(--brand);font-weight:800;font-size:14px}
+.ctl{flex:none;display:flex;flex-direction:column;gap:5px;align-items:center}
+.qb{display:flex;align-items:center;gap:7px}
+.plus{width:32px;height:32px;border-radius:10px;background:var(--green);color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.minus{width:32px;height:32px;border-radius:10px;background:#e3e0dd;color:#555;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.qn{min-width:18px;text-align:center;font-weight:700}
+.sz{display:flex;flex-direction:column;gap:6px;flex:none}
+.sz .r{display:flex;align-items:center;gap:6px;justify-content:flex-end}.sz .r span{font-size:12px;color:var(--muted);min-width:44px;text-align:left}.sz .r b{font-size:13px;color:var(--brand);min-width:30px}
+.ask{font-size:11.5px;background:#f4efe9;color:#6b564c;border-radius:10px;padding:5px 9px;text-align:center}
+.cap{font-size:12px;color:var(--muted);padding:4px 2px 6px}
+/* about / contact */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;font-size:14.5px}
+.card b.h{display:block;font-size:17px;margin-bottom:6px}
+.row{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}.row .k{color:var(--brand);font-weight:700;flex:none;min-width:64px}
+.row a{color:var(--brand);font-weight:700;text-decoration:none}
+.addr{background:var(--soft);border:1px dashed #e0c9ba;border-radius:12px;padding:12px;margin:8px 0;font-weight:700}
+.btnr{display:flex;gap:9px;margin-top:10px}.btnr a{flex:1;text-align:center;padding:13px;border-radius:13px;font-weight:700;text-decoration:none;color:#fff}
+.b1{background:var(--brand)}.b2{background:#25d366;color:#0b3d20!important}.b3{background:#2a1e19}
+/* floating cart */
+.fab{position:fixed;inset-inline-start:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:55;background:var(--green);color:#fff;border-radius:999px;padding:13px 18px;display:none;align-items:center;gap:10px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.fab.show{display:flex}.fab .c{background:#fff;color:var(--green);border-radius:999px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;padding:0 6px}
+.ov{position:fixed;inset:0;background:rgba(10,7,6,.55);z-index:60;opacity:0;pointer-events:none;transition:.2s}.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:61;background:#fff;border-radius:20px 20px 0 0;max-height:88vh;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .26s}.sheet.on{transform:none}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px;border-bottom:1px solid var(--line)}.sheet .hd b{font-size:17px}.sheet .hd button{font-size:22px;color:#8b7a6f;padding:0 6px}
+.cb{overflow:auto;padding:8px 16px;flex:1}
+.ci{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}.ci .n{flex:1;font-size:14.5px;line-height:1.4}.ci .n small{display:block;color:var(--muted);font-size:12px}
+.ci .lp{font-weight:700;color:var(--brand);font-size:14px;min-width:62px;text-align:left}
+.empty{text-align:center;color:var(--muted);padding:26px 6px}
+.ft{padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tot b{font-size:19px;color:var(--brand)}
+.svc{font-size:11.5px;color:#8b7a6f;margin-bottom:8px}
+.ft input{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-family:inherit;font-size:14.5px;margin-bottom:9px;background:#fdfaf7}
+.send{width:100%;background:#25d366;color:#0b3d20;border-radius:13px;padding:14px;font-weight:700;font-size:16px}.send[disabled]{background:#dfe5e0;color:#8a9a8f}
+.clr{width:100%;text-align:center;color:#8b7a6f;font-size:12.5px;padding:9px 0 0}
+.toast{position:fixed;inset-inline:0;bottom:84px;z-index:70;display:flex;justify-content:center;pointer-events:none}.toast span{background:#1f1512;color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;opacity:0;transition:.2s}.toast.on span{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px 14px 70px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><img src="img/logo.jpg" alt="لوجو واحد شاورما"><div><b>واحد <i>شاورما</i></b><small>فرع الأقصر — المنشية</small></div></div>
+ <nav id="nav"><button data-t="home" class="on">الرئيسية</button><button data-t="menu">المنيو</button><button data-t="about">عن المحل</button><button data-t="contact">تواصل</button></nav>
+</header>
+
+<section class="tab on" id="t-home">
+ <div class="hero">
+  <h1>شاورما على الأصول<br><em>في أول المنشية</em></h1>
+  <p>عربي سنجل، بوكسات تكفي اللمة، وفراخ على الفحم. بنفتح من 10 الصبح لحد 3 الفجر كل يوم.</p>
+  <button class="cta" data-go="menu">اطلب الآن</button><a class="cta g" href="tel:01004871536">اتصل بينا</a>
+  <div class="hphoto"><img src="img/hero.jpg" alt="بوكس واحد شاورما" fetchpriority="high"></div>
+ </div>
+ <div class="pad">
+  <div class="praise">
+   <div><b>شاورما بتتعمل قدامك</b>السيخ شغال طول اليوم والتتبيلة بتاعتنا.</div>
+   <div><b>بوكسات للّمة</b>8 بوكسات بتكفي من فرد لعيلة.</div>
+   <div><b>فراخ على الفحم</b>ربع، نص وفرخة كاملة على الجريل.</div>
+  </div>
+  <h2 class="t">من مطبخنا</h2>
+  <div class="gal">
+   <img class="w" src="img/shawarma.jpg" alt="شاورما فراخ">
+   <img src="img/chick1.jpg" alt="فراخ على السيخ"><img src="img/meal1.jpg" alt="وجبة نص فرخة">
+   <img src="img/meal3.jpg" alt="وجبة كريسبي"><img src="img/meal2.jpg" alt="وجبة كريسبي وبطاطس">
+  </div>
+ </div>
+</section>
+
+<section class="tab" id="t-menu"><div class="pad">
+ <p class="cap" style="margin-top:12px">دوس على القسم عشان يفتح، وبعدين على + عشان تضيف للسلة.</p>
+ <div id="menuRoot"></div>
+</div></section>
+
+<section class="tab" id="t-about"><div class="pad">
+ <div class="card"><b class="h">واحد شاورما — فرع الأقصر</b>مطعم شاورما وفراخ مشوية في أول شارع المنشية بجوار مدرسة صلاح الدين. أكل طازة، حجم مظبوط، وبوكسات للّمة.</div>
+ <div class="card"><b class="h">اللي عندنا</b>شاورما فراخ ولحمة (عربي وسوري وفرنساوي) · ماريا · وجبات كريسبي وفاهيتا ودبابيس · فراخ شواية وعلى الفحم · بوكسات.</div>
+ <div class="card"><b class="h">المواعيد</b>كل يوم من 10 صباحًا لـ3 الفجر.</div>
+ <div class="gal" style="margin-top:12px"><img src="img/chick2.jpg" alt="فراخ على السيخ"><img src="img/shawarma.jpg" alt="شاورما فراخ"></div>
+</div></section>
+
+<section class="tab" id="t-contact"><div class="pad">
+ <div class="card"><b class="h">العنوان</b><div class="addr">الأقصر — أول شارع المنشية، بجوار مدرسة صلاح الدين</div>
+  <div class="row"><span class="k">المواعيد</span><span>10 ص – 3 ص كل يوم</span></div>
+  <div class="row"><span class="k">الطلبات</span><span><a href="tel:01004871536">01004871536</a> · <a href="tel:01107709525">01107709525</a></span></div>
+  <div class="btnr"><a class="b3" id="mapsLink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%A7%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1">الموقع</a><a class="b1" href="tel:01004871536">اتصل</a><a class="b2" target="_blank" rel="noopener" href="https://wa.me/201004871536">واتساب</a></div>
+ </div>
+</div></section>
+<footer>واحد شاورما — فرع الأقصر</footer>
+
+<button class="fab" id="fab"><span>السلة</span><span class="c" id="fc">0</span><span id="ft2">0 ج.م</span></button>
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="سلة الطلب">
+ <div class="hd"><b>سلة الطلب</b><button id="cl" aria-label="قفل">✕</button></div>
+ <div class="cb" id="cb"></div>
+ <div class="ft">
+  <div class="tot"><span>الإجمالي</span><b id="ct">0 ج.م</b></div>
+  <div class="svc">المنيو المطبوع مكتوب عليه: يوجد خدمة 10% على الطلبات.</div>
+  <input id="addr" type="text" placeholder="مكان التوصيل: اسم الشارع أو علامة جنبك">
+  <button class="send" id="send">اطلب الآن على واتساب</button>
+  <button class="clr" id="clear">امسح السلة</button>
+ </div>
+</div>
+<div class="toast" id="toast"><span id="tt"></span></div>
+
+<script>
+var PHONE="201004871536";
+var MENU=[
+{t:"البوكسات",img:"hero",s:"بوكسات تكفي اللمة",items:[
+{id:"b1",n:"بوكس للأكيل",d:"2 قطعة ماريا + قطعة كريسبي + سندوتش شاورما قطع + تومية + بطاطس",p:200},
+{id:"b2",n:"بوكس الكاريزا",d:"قطع شاورما فراخ عربي مع فتة شاورما + بطاطس + تومية",p:200},
+{id:"b3",n:"بوكس الجدعة",d:"2 شاورما فراخ سوري + 2 بالية سوري + تومية + بطاطس + كاتشب",p:270},
+{id:"b4",n:"بوكس السعادة",d:"8 قطع عربي + 6 قطع كريسبي + رانش + بطاطس + تومية + مخلل",p:385},
+{id:"b5",n:"بوكس المعلم",d:"سندوتش ماريا + 12 قطعة شاورما عربي + تومية + بطاطس + مخلل",p:345},
+{id:"b6",n:"بوكس الصحاب",d:"قطعة دبوس + 2 قطعة كريسبي + 6 قطع شاورما فراخ + بطاطس + تومية + تحينة + كاتشب",p:220},
+{id:"b7",n:"بوكس اللمة",d:"قطعة دبوس + 2 حواوشي + 6 قطع شاورما فراخ + تومية + بطاطس + كاتشب",p:230},
+{id:"b8",n:"بوكس الكبير",d:"12 قطعة شاورما عربي + رز + شاورما فراخ + ربع فرخة ورك + بطاطس + تومية + مخلل",p:395}]},
+{t:"فراخ شواية",img:"chick1",s:"مع رز بسمتي + تومية + بطاطس",items:[
+{id:"f1",n:"فرخة كاملة",p:360},{id:"f2",n:"نص فرخة",p:200},{id:"f3",n:"ربع صدر",p:130},{id:"f4",n:"ربع ورك",p:120},{id:"f5",n:"دبل ورك",p:210}]},
+{t:"شاورما 200 جرام",img:"shawarma",items:[
+{id:"g1",n:"شاورما فراخ 200 جرام",p:210},{id:"g2",n:"شاورما لحمة 200 جرام",p:220},{id:"g3",n:"شاورما مكس 200 جرام",p:230}]},
+{t:"ماريا",items:[
+{id:"m1",n:"ماريا شاورما فراخ",p:160},{id:"m2",n:"ماريا شاورما لحمة",p:180},{id:"m3",n:"ماريا كريسبي / زنجر",p:190},{id:"m4",n:"ماريا فاهيتا",p:185},{id:"m5",n:"ماريا شيش",p:175}]},
+{t:"الأكبر",s:"سندوتشات كبيرة (صفحة 1 من المنيو)",items:[
+{id:"k1",n:"شاورما فراخ",p:105},{id:"k2",n:"شاورما لحمة",p:115},{id:"k3",n:"كريسبي / زنجر",p:115},{id:"k4",n:"بطاطس",p:70},{id:"k5",n:"شيش",p:110},{id:"k6",n:"فاهيتا",p:110},{id:"k7",n:"مكس فراخ",p:140},{id:"k8",n:"مكس شاورما",p:150}]},
+{t:"السندوتشات",s:"وسط / كبير / فرنساوي",items:[
+{id:"s1",n:"شاورما فراخ",sizes:[["وسط",70],["كبير",90],["فرنساوي",80]]},
+{id:"s2",n:"شاورما لحمة",sizes:[["وسط",85],["كبير",105],["فرنساوي",95]]},
+{id:"s3",n:"بطاطس سوري",p:45},{id:"s4",n:"بطاطس موتزاريلا",p:70},
+{id:"s5",n:"صاروخ (شاورما + بطاطس)",p:105},{id:"s6",n:"سوبر شاورما (شاورما موتزاريلا)",p:110},{id:"s7",n:"شيش طاووق",p:70}]},
+{t:"سندوتشات كبيرة",s:"وسط / كبير (صفحة 2 من المنيو)",items:[
+{id:"c1",n:"شاورما فراخ",sizes:[["وسط",110],["كبير",140]]},
+{id:"c2",n:"شاورما لحمة",sizes:[["وسط",115],["كبير",155]]},
+{id:"c3",n:"كريسبي / زنجر",p:155},{id:"c4",n:"فاهيتا",p:145},{id:"c5",n:"مكس فراخ",p:160},{id:"c6",n:"مكس شاورما",p:170},{id:"c7",n:"شيش طاووق",p:155}]},
+{t:"الوجبات",img:"meal3",s:"رز + تومية أو تحينة + بطاطس + مخلل وكاتشب",items:[
+{id:"w1",n:"كريسبي / زنجر — 2 قطعة",p:145},{id:"w2",n:"كريسبي / زنجر — 4 قطع",p:195},{id:"w3",n:"فاهيتا فراخ",p:180},{id:"w4",n:"فاهيتا لحمة",p:195},{id:"w5",n:"شيش طاووق",p:175},{id:"w6",n:"فراخ بانيه — 3 قطع",p:180},{id:"w7",n:"فراخ دبوس — 2 قطعة",p:130},{id:"w8",n:"فراخ دبوس — 4 قطع",p:170},{id:"w9",n:"فراخ دبوس — 6 قطع",p:220},{id:"w10",n:"تشيكن تشيلي",p:140},{id:"w11",n:"تشيكن رانش",p:140}]},
+{t:"العربي — شاورما فراخ",items:[
+{id:"a1",n:"سنجل",p:140},{id:"a2",n:"دبل",p:200},{id:"a3",n:"تربل",p:290},{id:"a4",n:"عائلي",p:370},{id:"a5",n:"اكسترا (كاساديا)",p:175}]},
+{t:"العربي — شاورما لحمة",items:[
+{id:"n1",n:"سنجل",p:150},{id:"n2",n:"دبل",p:245},{id:"n3",n:"تربل",p:355},{id:"n4",n:"عائلي",p:460},{id:"n5",n:"اكسترا (كاساديا)",p:180},{id:"n6",n:"عربي جبل مكس",d:"اسم الصنف مكتوب «جبل مكس» في المنيو",p:210}]},
+{t:"الغربي",s:"سوري / فرنساوي",items:[
+{id:"r1",n:"كريسبي / زنجر",sizes:[["سوري",85],["فرنساوي",90]]},
+{id:"r2",n:"فاهيتا",sizes:[["سوري",80],["فرنساوي",85]]},
+{id:"r3",n:"شيش",sizes:[["سوري",75],["فرنساوي",80]]},
+{id:"r4",n:"بانيه",sizes:[["سوري",85],["فرنساوي",90]]}]},
+{t:"فراخ على الفحم",img:"meal1",items:[
+{id:"h1",n:"ربع فراخ صدور",p:120},{id:"h2",n:"ربع فراخ ورك",p:110},{id:"h3",n:"دبل ورك",p:200},{id:"h4",n:"1/2 فراخ على الفحم",p:220}]},
+{t:"المشروبات",items:[{id:"d1",n:"مياه",p:10},{id:"d2",n:"فانتا",p:25},{id:"d3",n:"كولا",p:25},{id:"d4",n:"بيبسي",p:25}]},
+{t:"الإضافات",items:[
+{id:"x1",n:"تومية عادي",ask:"10 – 35 حسب الحجم"},{id:"x2",n:"تومية حار",ask:"10 – 35 حسب الحجم"},
+{id:"x3",n:"كلوسلو",p:40},{id:"x4",n:"باكت بطاطس",p:40},{id:"x5",n:"إضافة فراخ",p:40},{id:"x6",n:"إضافة جبنة",p:25},{id:"x7",n:"عيش توست",p:15},{id:"x8",n:"بطاطس شيدر",p:60},{id:"x9",n:"إضافة شيدر",p:20},{id:"x10",n:"إضافة فاهيتا",p:50},{id:"x11",n:"طحينة",p:15},{id:"x12",n:"سلطة خضار",p:15},{id:"x13",n:"إضافة صوص تشيلي",p:20},{id:"x14",n:"إضافة رانش",p:20}]}
+];
+var cart={};try{var sv=JSON.parse(localStorage.getItem("wahed_cart_v2")||"{}");if(sv&&typeof sv==="object")cart=sv;}catch(e){}
+function egp(n){return n+" ج.م";}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function $(i){return document.getElementById(i);}
+function ctl(key,name,price){
+ var q=cart[key]?cart[key].qty:0;
+ return '<div class="qb">'+(q?'<button class="minus" data-dec="'+key+'" aria-label="تقليل">−</button><span class="qn">'+q+'</span>':'')+
+ '<button class="plus" data-add="'+key+'" data-name="'+esc(name)+'" data-price="'+price+'" aria-label="إضافة">+</button></div>';
+}
+function renderMenu(){
+ var open={};document.querySelectorAll(".sec.open").forEach(function(e){open[e.dataset.i]=1;});
+ var h="";
+ MENU.forEach(function(sec,i){
+  h+='<div class="sec'+(open[i]?' open':'')+'" data-i="'+i+'"><button class="sh" data-sec="'+i+'">'+(sec.img?'<img class="ph" src="img/'+sec.img+'.jpg" alt="">':'')+'<span class="nm"><b>'+esc(sec.t)+'</b><small>'+esc(sec.s||(sec.items.length+" صنف"))+'</small></span><span class="arr"></span></button><div class="bd">';
+  sec.items.forEach(function(it){
+   h+='<div class="it"><div class="ib">'+esc(it.n)+'</div><div class="itx"><b>'+esc(it.n)+'</b>'+(it.d?'<small>'+esc(it.d)+'</small>':'')+(it.p?'<span class="pr">'+it.p+' ج.م</span>':'')+'</div>';
+   if(it.ask)h+='<span class="ask">'+esc(it.ask)+'</span>';
+   else if(it.sizes){h+='<div class="sz">'+it.sizes.map(function(z,k){var key=it.id+"|"+k;return '<div class="r"><span>'+esc(z[0])+'</span><b>'+z[1]+'</b>'+ctl(key,it.n+" ("+z[0]+")",z[1])+'</div>';}).join("")+'</div>';}
+   else h+='<div class="ctl">'+ctl(it.id,sec.t.indexOf("العربي")===0?sec.t.replace("العربي — ","عربي ")+" "+it.n:it.n,it.p)+'</div>';
+   h+='</div>';
+  });
+  h+='</div></div>';
+ });
+ $("menuRoot").innerHTML=h;
+}
+function total(){var t=0;for(var k in cart)t+=cart[k].price*cart[k].qty;return t;}
+function count(){var c=0;for(var k in cart)c+=cart[k].qty;return c;}
+function save(){try{localStorage.setItem("wahed_cart_v2",JSON.stringify(cart));}catch(e){}}
+function sync(){
+ var c=count(),t=total();
+ $("fab").classList.toggle("show",c>0);$("fc").textContent=c;$("ft2").textContent=egp(t);
+ $("ct").textContent=egp(t);$("send").disabled=!c;
+ var h="",ks=Object.keys(cart);
+ if(!ks.length)h='<div class="empty"><b>السلة فاضية</b>اختار أصناف من المنيو.</div>';
+ ks.forEach(function(k){var it=cart[k];h+='<div class="ci"><div class="n">'+esc(it.name)+'<small>'+egp(it.price)+' للواحد</small></div><div class="qb"><button class="minus" data-dec="'+k+'">−</button><span class="qn">'+it.qty+'</span><button class="plus" data-add="'+k+'" data-name="'+esc(it.name)+'" data-price="'+it.price+'">+</button></div><div class="lp">'+egp(it.price*it.qty)+'</div></div>';});
+ $("cb").innerHTML=h;
+ renderMenu();
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button,a");if(!b)return;
+ if(b.dataset.add){var k=b.dataset.add;if(cart[k])cart[k].qty++;else cart[k]={name:b.dataset.name,price:+b.dataset.price,qty:1};save();sync();return;}
+ if(b.dataset.dec){var d=b.dataset.dec;cart[d].qty--;if(cart[d].qty<1)delete cart[d];save();sync();return;}
+ if(b.dataset.sec!==undefined){b.parentNode.classList.toggle("open");return;}
+ if(b.dataset.go){show(b.dataset.go);return;}
+ if(b.parentNode.id==="nav"){show(b.dataset.t);return;}
+});
+function show(t){document.querySelectorAll(".tab").forEach(function(e){e.classList.toggle("on",e.id==="t-"+t);});document.querySelectorAll("#nav button").forEach(function(e){e.classList.toggle("on",e.dataset.t===t);});window.scrollTo(0,0);}
+function openS(){$("ov").classList.add("on");$("sheet").classList.add("on");}
+function closeS(){$("ov").classList.remove("on");$("sheet").classList.remove("on");}
+$("fab").onclick=openS;$("cl").onclick=closeS;$("ov").onclick=closeS;
+$("clear").onclick=function(){cart={};save();sync();};
+$("send").onclick=function(){
+ var ks=Object.keys(cart);if(!ks.length)return;
+ var L=["طلب من موقع واحد شاورما الأقصر",""];
+ ks.forEach(function(k){var it=cart[k];L.push("• "+it.qty+" × "+it.name+" = "+(it.price*it.qty)+" ج.م");});
+ L.push("");L.push("الإجمالي: "+total()+" ج.م");
+ var a=($("addr").value||"").trim();L.push("مكان التوصيل: "+(a||"استلام من الفرع"));
+ L.push("");L.push("(الطلب من الموقع، محتاج تأكيد)");
+ window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(L.join("\n")),"_blank");
+};
+try{var sa=localStorage.getItem("wahed_addr_v2");if(sa)$("addr").value=sa;}catch(e){}
+$("addr").addEventListener("input",function(){try{localStorage.setItem("wahed_addr_v2",$("addr").value);}catch(e){}});
+sync();
+</script>
+</body>
+</html>
